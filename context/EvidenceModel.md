@@ -159,8 +159,8 @@ CONTROL_ID | EVIDENCE_TYPE | FILE_PATH[:LINE] | BRIEF_NOTE
 Examples:
 
 ```
-AU-3 | log-schema | backend/crates/securedrop-audit/src/event.rs:42 | AuditEvent struct with all required fields
-IA-5 | password-hash | backend/crates/securedrop-auth/src/password.rs:88 | PBKDF2-HMAC-SHA-256 with 600,000 iterations
+AU-3 | log-schema | src/audit/src/event.rs:42 | AuditEvent struct with all required fields
+IA-5 | password-hash | src/auth/src/password.rs:88 | PBKDF2-HMAC-SHA-256 with 600,000 iterations
 SC-13 | crypto-module | backend/Cargo.toml:87 | aws-lc-rs with fips feature enabled
 SC-13 | startup-assertion | backend/src/main.rs:24 | default_fips_provider().install_default()
 ```

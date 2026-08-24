@@ -27,7 +27,7 @@ If you are not comfortable with these terms, do not install this skill.
 
 | You can… | Using |
 |---|---|
-| Ask "what controls does this PR satisfy?" | The `compliance-auditor` subagent reads the full NIST SP 800-53 Rev 5 catalogue as context |
+| Ask "what controls does this PR satisfy?" | `/nist-scan` reads the full NIST SP 800-53 Rev 5 catalogue as context (inline in v0.1; a dedicated `compliance-auditor` subagent lands in v0.2+) |
 | Ask "is ChaCha20-Poly1305 FIPS-approved?" | The `FipsAlgorithms.md` allow/deny reference, sourced from FIPS 140-3 IG, SP 800-131A, SP 800-57 Pt 1 |
 | Ask "which FIPS-certified crypto library for Rust/Go/Python?" | The `FipsLibraries.md` per-language CMVP cross-reference |
 | Bootstrap a compliance matrix for a new repo | `/nist-scan --framework fedramp-moderate` |
@@ -55,9 +55,10 @@ Three install paths:
 cd ~/.claude/skills  # or your project's .claude/skills/ directory
 git clone https://github.com/rob-linton/claude-skill-nist-fips NistFipsCompliance
 cd NistFipsCompliance
-# Optional: verify the release signature if installing from a tag
-./tools/verify-release.sh
 ```
+
+Signed releases with a `verify-release` step are planned for a tagged release
+(see `MAINTENANCE.md`); v0.1 installs from source.
 
 Claude Code picks the skill up the next time it starts. Trigger it by asking
 questions about NIST 800-53, FIPS 140-3, FedRAMP, CMMC, HIPAA, or SOC 2
@@ -136,17 +137,17 @@ Submission to the Anthropic marketplace is not assumed. Community
 marketplaces ([`buildwithclaude.com`](https://buildwithclaude.com/),
 [awesomeclaude.ai](https://awesomeclaude.ai/)) are best-effort channels.
 
-### 3. GitHub Action (CI-only, no Claude dependency)
+### 3. CI usage (no Claude dependency)
+
+The scanning tools are plain Python and run in any CI with no API keys — they
+do not call Claude:
 
 ```yaml
-- uses: rob-linton/claude-skill-nist-fips/action@v0
-  with:
-    framework: fedramp-moderate
-    mode: audit    # audit | scan | matrix
+- run: python3 tools/reference_scanner.py . --json
 ```
 
-The Action runs the scanning tools against the repo under test and emits a
-compliance report. No API keys required — it does not call Claude.
+A packaged reusable GitHub Action (`action@v0`) is planned for a tagged
+release.
 
 ---
 
@@ -181,8 +182,7 @@ auto-triggers.
 │   ├── build-data.py                   # regenerate data/*.json from sources
 │   ├── validate-skill.py               # disclaimer + watermark + denylist CI
 │   └── fixtures/                       # ground-truth test repos
-├── tests/                              # pytest suite
-└── docs/                               # install, usage, customising
+└── tests/                              # pytest suite
 ```
 
 ---

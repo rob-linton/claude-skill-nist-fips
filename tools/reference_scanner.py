@@ -146,7 +146,7 @@ def scan_file(
                     {
                         "severity": severity,
                         "confidence": "regex-medium",
-                        "file": str(path.relative_to(path.parents[len(path.parts) - path.parts.index(path.parent.name) - 1])) if False else str(path.name),  # filled below
+                        "file": str(path.name),  # replaced with repo-relative path in scan_repo()
                         "line": lineno,
                         "pattern_matched": pat_str,
                         "algorithm": name,

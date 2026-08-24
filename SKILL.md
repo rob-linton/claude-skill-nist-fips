@@ -103,7 +103,7 @@ on any generated output.
 | All 20 control family summaries with key controls | `context/NistControlCatalogue.md` |
 | "Is cipher X FIPS-approved?" | `context/FipsAlgorithms.md` |
 | Which FIPS-certified library for a given language/runtime | `context/FipsLibraries.md` |
-| "Does 800-53 AC-2 satisfy FedRAMP / CMMC / HIPAA / SOC 2?" | `context/FrameworkCrossMap.md` |
+| "Does 800-53 AC-2 satisfy FedRAMP / CMMC / HIPAA / SOC 2?" | `data/framework-crossmap.json` |
 | What evidence proves a control (AU-4, AC-6, SC-13, etc.)? | `context/EvidenceModel.md` |
 | Supply-chain threat model for this skill itself | `context/ThreatModel.md` |
 
@@ -158,8 +158,8 @@ is regenerated from this data by `tools/build-data.py` — never hand-edit.
 
 - `agents/fips-crypto-reviewer.md` — focused FIPS-crypto PR review
   (v0.1).
-- `agents/compliance-auditor.md` — control-gap analysis across an entire
-  repo (v0.2+).
+- `compliance-auditor` — control-gap analysis across an entire repo
+  (planned for v0.2+; not shipped in v0.1, where `/nist-scan` runs inline).
 
 ---
 

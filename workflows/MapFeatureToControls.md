@@ -57,7 +57,7 @@ For each candidate control:
    [`../context/NistControlCatalogue.md`](../context/NistControlCatalogue.md).
    The OSCAL **statement** and **guidance** fields are authoritative text.
 2. Read the control's row in
-   [`../context/FrameworkCrossMap.md`](../context/FrameworkCrossMap.md)
+   [`../data/framework-crossmap.json`](../data/framework-crossmap.json)
    to check whether it's required at your target baseline (FedRAMP
    Low/Mod/High, CMMC L2, etc.).
 3. If the control has **organisation-defined parameters** (ODPs), note
@@ -78,13 +78,13 @@ For each candidate control:
 
 ### Step 4 — Draft the matrix row
 
-Use this template (matches `templates/compliance-matrix.md`):
+Use this row format:
 
 ```markdown
 | Control ID | Title | Status | Rationale | Evidence Pointers | Responsibility | ODP Values |
 |---|---|---|---|---|---|---|
-| IA-2(1) | MFA for Privileged | PASS | TOTP + WebAuthn required for Admin/SuperAdmin roles at login | backend/crates/securedrop-api/src/routes/sessions.rs:142; tests/integration/test_mfa.rs:88 | customer | n/a |
-| IA-5(1) | Password Policy | PARTIAL | 12+ chars / complexity enforced; blacklist check enforced; **breach-database check not yet implemented** | backend/crates/securedrop-auth/src/password.rs:22 | customer | min_length=12; complexity=upper+lower+digit+symbol |
+| IA-2(1) | MFA for Privileged | PASS | TOTP + WebAuthn required for privileged roles at login | src/api/src/routes/sessions.rs:142; tests/integration/test_mfa.rs:88 | customer | n/a |
+| IA-5(1) | Password Policy | PARTIAL | 12+ chars / complexity enforced; blacklist check enforced; **breach-database check not yet implemented** | src/auth/src/password.rs:22 | customer | min_length=12; complexity=upper+lower+digit+symbol |
 ```
 
 - **Status** must be one of the four values.
@@ -166,8 +166,8 @@ control: rate-limit + lockout (AC-7). Target: Q3 2026.
 **Evidence pointers** (illustrative):
 
 ```
-IA-2(8) | replay-resistance | backend/crates/securedrop-webauthn/src/ceremony.rs:44 | Challenge validated before signature check
-IA-5    | authenticator-lifecycle | backend/crates/securedrop-api/src/routes/mfa.rs:201 | /mfa/webauthn/credentials CRUD
+IA-2(8) | replay-resistance | src/webauthn/src/ceremony.rs:44 | Challenge validated before signature check
+IA-5    | authenticator-lifecycle | src/api/src/routes/mfa.rs:201 | /mfa/webauthn/credentials CRUD
 IA-7    | fips-module | backend/Cargo.toml:87 | aws-lc-rs fips feature (CMVP #4816)
 ```
 
@@ -188,7 +188,7 @@ IA-7    | fips-module | backend/Cargo.toml:87 | aws-lc-rs fips feature (CMVP #48
 **Evidence pointers**:
 
 ```
-AU-3 | log-schema | backend/crates/securedrop-audit/src/event.rs:42 | AuditEvent struct now includes trace_id
+AU-3 | log-schema | src/audit/src/event.rs:42 | AuditEvent struct now includes trace_id
 AU-3(1) | odp-value | Documentation/compliance/compliance-matrix.md | trace_id added to additional_information list
 ```
 

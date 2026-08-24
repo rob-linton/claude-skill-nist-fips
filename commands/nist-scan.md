@@ -81,7 +81,7 @@ Findings:
 
 [VERIFIED] IA-2(1) - MFA for Privileged Accounts
   Matrix: PASS
-  Evidence: backend/crates/securedrop-api/src/routes/sessions.rs:142 ✓
+  Evidence: src/api/src/routes/sessions.rs:142 ✓
   ODP values: (n/a)
 
 [PARTIAL] IA-5(1) - Password-Based Authentication
@@ -127,5 +127,5 @@ Findings:
   — how to draft a matrix row for a feature.
 - [`workflows/AuditFipsCompliance.md`](../workflows/AuditFipsCompliance.md)
   — FIPS crypto audit, complementary to this scan.
-- [`context/FrameworkCrossMap.md`](../context/FrameworkCrossMap.md)
+- [`data/framework-crossmap.json`](../data/framework-crossmap.json)
   — control-to-framework mapping authority.

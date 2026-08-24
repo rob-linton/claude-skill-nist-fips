@@ -50,6 +50,20 @@ a new framework cross-map), not only by code changes.
   push. `built_at` is now derived from OSCAL's
   `catalog.metadata.last-modified` — the build is a pure function of
   its input, which is the honest semantics the field always intended.
+- Restored `LICENSE` to the verbatim canonical Apache 2.0 text (earlier copy
+  had altered §6/§9 wording, which also caused GitHub to report the licence
+  as "Other").
+- Replaced product-specific example paths in evidence/workflow docs with
+  neutral placeholders.
+- Corrected the CI scanner invocation in the README to the actual CLI
+  (`reference_scanner.py <root> --json`).
+- Repointed a broken `FrameworkCrossMap.md` reference to the crossmap JSON
+  that ships; removed the reference to a non-existent matrix template.
+- Reframed planned infrastructure (release signing / `verify-release`,
+  packaged GitHub Action, silence-timer and data-refresh automation, hooks
+  and their tests) as planned rather than present, so v0.1 docs describe only
+  what actually ships.
+- Removed a dead-code expression in `tools/reference_scanner.py`.
 
 ### Added
 - Repository scaffold: `LICENSE` (Apache 2.0), `NOTICE`, `README.md` with

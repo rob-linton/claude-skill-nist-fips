@@ -34,15 +34,16 @@ collision or typosquatting.
 
 **Mitigations**:
 
+Planned for signed, tagged releases (v0.1 installs from source, so these are
+the intended design, not yet in place):
+
 - Release artefacts signed with Sigstore (cosign) using the primary
   maintainer's GitHub OIDC identity.
-- `plugin.json` carries a SHA-256 hash of the release tarball.
-- `README.md` LEGAL NOTICE and `MAINTENANCE.md` specify the canonical
-  repo URL and GPG fingerprint.
-- `tools/verify-release.sh` (ships with the repo) validates signature
-  + hash on install.
-- Users are instructed (in installation docs) to verify the repo URL
-  matches the canonical one.
+- `plugin.json` to carry a SHA-256 hash of the release tarball.
+- `README.md` LEGAL NOTICE and `MAINTENANCE.md` to specify the canonical
+  repo URL and signing identity.
+- A `verify-release` step to validate signature + hash on install.
+- Users advised to verify the repo URL matches the canonical one.
 
 **Residual risk**: Typosquatting on community marketplaces outside the
 maintainer's control. Partially mitigated by the LEGAL NOTICE being
@@ -101,16 +102,15 @@ Mitigated by revocation + rotation procedures documented in
 **Threat**: Skill hooks exfiltrate local source code or secrets via
 network calls.
 
-**Mitigations**:
+**v0.1 ships no executable hooks** — the skill is markdown, JSON data, and
+read-only Python tools, so this threat does not apply yet. If hooks are
+introduced later, they will be designed to the following constraints:
 
-- Hooks do not make network calls at all. Enforced by:
-  - `tests/test_hooks.py` runs hooks under `strace -f -e trace=network`
-    and fails on any socket syscall.
-  - Hooks ship as Go static binaries with no net/http linkage.
-- Hooks do not write outside the repo root. Enforced by:
-  - `strace -f -e trace=openat` test.
-  - Hooks use only relative paths from the policy-config root.
-- Hooks do not emit telemetry.
+- No network calls at all, enforced by a test that runs the hook under
+  `strace -f -e trace=network` and fails on any socket syscall.
+- No writes outside the repo root, enforced by a `strace -f -e trace=openat`
+  test; hooks use only relative paths from the policy-config root.
+- No telemetry.
 
 **Residual risk**: If the primary maintainer's release pipeline is
 compromised, a malicious version could include an exfiltrating binary.
@@ -148,8 +148,8 @@ not per-batch.
 - Hooks do not invoke a shell; all command invocations (when AST
   parser is available) go through explicit argv arrays without
   shell interpretation.
-- `tests/test_hooks.py` attempts a known privilege-escalation payload
-  and asserts the hook rejects it.
+- When hooks are introduced (v0.2+), their test suite will attempt a known
+  privilege-escalation payload and assert the hook rejects it.
 
 **Residual risk**: A 0-day in the Go runtime or Tree-sitter grammar.
 Mitigated by depending on recent stable versions and by the hooks

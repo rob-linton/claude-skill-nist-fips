@@ -38,7 +38,8 @@ by merging PRs when the primary is unavailable.
 
 ## Availability and sunset policy
 
-Automated checks run in GitHub Actions:
+This is the maintainer's policy; in v0.1 it is enforced manually, and the
+silence-timer automation below is planned rather than yet implemented:
 
 | Silence period | Action |
 |---|---|
@@ -72,8 +73,8 @@ If the primary maintainer becomes unavailable without a backup in place:
 
    - **GPG fingerprint**: (to be added at v0.1 tag cut)
    - **Sigstore OIDC identity**: `rob.linton@senetas.com` via GitHub OIDC
-   - **Release-hash manifest**: `tools/RELEASES.sha256` (appended on each
-     tag)
+   - **Release-hash manifest**: a `RELEASES.sha256` (planned; to be appended
+     on each tag)
 
    *Successors cannot sign new releases under the primary maintainer's
    identity — they must issue a fresh signing key and document the rotation
@@ -84,11 +85,12 @@ If the primary maintainer becomes unavailable without a backup in place:
 ## Data refresh cadence
 
 The skill's authoritative value depends on fresh data. The maintainer
-commits to — and automation enforces — the following cadence:
+commits to the following cadence (currently performed manually; refresh
+automation is planned):
 
 | Source | Cadence | Automation |
 |---|---|---|
-| NIST OSCAL SP 800-53 Rev 5 | Monthly | `.github/workflows/data-refresh.yml` opens a PR if diff is non-empty |
+| NIST OSCAL SP 800-53 Rev 5 | Monthly | planned `data-refresh.yml` to open a PR if the diff is non-empty |
 | CMVP validated-modules list | Quarterly (manual) | Build fails if any cert expires within 90 days without a successor listed |
 | FedRAMP Rev 5 baselines | Quarterly (manual) | Build fails if FedRAMP PMO publishes a delta not reflected here |
 | FIPS 140-3 Implementation Guidance | Quarterly (manual) | Build fails if any algorithm's status changes |
