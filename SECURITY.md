@@ -23,10 +23,10 @@ security fixes for 24 months after Rev 6 publication.
 2. Click `Report a vulnerability`.
 3. Describe the issue in the confidential advisory form.
 
-**Alternative**: email `rob.linton@senetas.com` with the subject line
-`[SECURITY] NistFipsCompliance <short description>`. For encrypted
-communication, see the maintainer's public key on keys.openpgp.org under
-that email address.
+For non-sensitive issues you may instead open a regular GitHub issue with
+the prefix `[SECURITY]` in the title. Please do not include exploit detail
+in a public issue — use the private advisory flow above for anything
+sensitive.
 
 ---
 

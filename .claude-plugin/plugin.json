@@ -4,7 +4,6 @@
   "description": "NIST SP 800-53 Rev 5 control mapping and FIPS 140-3 cryptographic compliance. Individual-maintainer, non-endorsed, draft-only outputs.",
   "author": {
     "name": "Rob Linton",
-    "email": "rob.linton@senetas.com",
     "url": "https://github.com/rob-linton"
   },
   "license": "Apache-2.0",

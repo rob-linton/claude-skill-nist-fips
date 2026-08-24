@@ -44,8 +44,10 @@ Examples of unacceptable behaviour include:
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behaviour may
-be reported to the project maintainer at `rob.linton@senetas.com`. All
-complaints will be reviewed and investigated promptly and fairly.
+be reported to the project maintainer via GitHub: open an issue on this
+repository, or for a confidential report use the repository's `Security`
+tab (`Report a vulnerability`), which routes privately to the maintainer.
+All complaints will be reviewed and investigated promptly and fairly.
 
 The maintainer is obligated to respect the privacy and security of the
 reporter of any incident.

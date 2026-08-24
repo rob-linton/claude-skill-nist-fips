@@ -17,7 +17,7 @@ contractual relationship. Apache License 2.0 applies; provided AS-IS.
 
 | Role | Name | Contact | Capacity |
 |---|---|---|---|
-| Primary maintainer | Rob Linton | `rob.linton@senetas.com` | Individual, best-effort |
+| Primary maintainer | Rob Linton | GitHub [@rob-linton](https://github.com/rob-linton) | Individual, best-effort |
 | Backup maintainer | **VACANT — seeking volunteer** | — | — |
 
 **Bus-factor-1 warning.** Until a backup maintainer is named, this project
@@ -72,7 +72,8 @@ If the primary maintainer becomes unavailable without a backup in place:
    successors to verify the authenticity of historic releases:
 
    - **GPG fingerprint**: (to be added at v0.1 tag cut)
-   - **Sigstore OIDC identity**: `rob.linton@senetas.com` via GitHub OIDC
+   - **Sigstore OIDC identity**: the maintainer's GitHub OIDC identity
+     (github.com/rob-linton)
    - **Release-hash manifest**: a `RELEASES.sha256` (planned; to be appended
      on each tag)
 
