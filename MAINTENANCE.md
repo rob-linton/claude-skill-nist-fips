@@ -106,6 +106,22 @@ affected data file as `STALE` in `data/_meta.json`, and the
 
 ---
 
+## Refreshing the pinned OSCAL catalogue
+
+The generator uses a specific commit of [NIST's OSCAL content](https://github.com/usnistgov/oscal-content)
+and checks the SHA-256 digest of both downloaded and cached files.
+`--refresh-oscal` downloads that same revision again.
+
+1. Review the upstream catalogue change. Update `OSCAL_REVISION` in
+   `tools/build-data.py` to the full upstream commit ID and `OSCAL_SHA256` to
+   the SHA-256 digest of the reviewed JSON file.
+2. Run `python3 tools/build-data.py --refresh-oscal` and review the generated
+   changes in `data/` and `context/NistControlCatalogue.md`.
+3. Run `python3 tools/validate-skill.py` and `python3 -m pytest tests/`.
+   Commit the pin and generated files together with the source URL and date.
+
+---
+
 ## Revision migration
 
 When NIST publishes SP 800-53 Rev 6 (no public timeline as of 2026-04-20):

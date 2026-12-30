@@ -36,6 +36,9 @@ a new framework cross-map), not only by code changes.
   and the symlink pattern for out-of-tree skill directories.
 
 ### Fixed
+- Catalogue builds now use a fixed NIST OSCAL commit and verify its
+  checksum on download and cache reads. Clean builds reproduce the same
+  control text and dates even when the upstream branch advances.
 - `claude plugin install` now succeeds against this repository's
   `.claude-plugin/plugin.json`. Previously it failed with
   "Unrecognized keys" and "repository: expected string, received

@@ -62,9 +62,9 @@ credibility on inspection).
   human-readable field (denylist: `ignore previous`, `you are now`,
   instruction-like phrasing).
 - Schema validation enforces shape and value-set constraints.
-- `tools/build-data.py` pulls NIST OSCAL from the upstream canonical
-  source on every build; diff against committed data surfaces
-  unexplained edits.
+- `tools/build-data.py` verifies the SHA-256 digest of the pinned NIST
+  OSCAL revision on each build, including cached builds. CI compares
+  regenerated controls with the committed data.
 - Every `data/*.json` row has a `source` field with an authoritative
   URL; CI rejects rows without a source.
 - Branch-protection rules (required review, required signatures) on

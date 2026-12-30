@@ -42,11 +42,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILL_ROOT = REPO_ROOT
 DATA_DIR = SKILL_ROOT / "data"
 CONTEXT_DIR = SKILL_ROOT / "context"
-OSCAL_CACHE = REPO_ROOT / "tools" / ".oscal-cache" / "nist-800-53-rev5-catalog.json"
-
+# Pin the catalogue that produced the checked-in controls. See MAINTENANCE.md.
+OSCAL_REVISION = "bc8a528770033611df899b3d52703fb3dc91a20d"
+OSCAL_SHA256 = "1645df6a370dcb931db2e2d5d70c2f77bc89c38499a416c23a70eb2c0e595bcc"
+OSCAL_CACHE = REPO_ROOT / "tools" / ".oscal-cache" / f"{OSCAL_REVISION}.json"
 OSCAL_URL = (
-    "https://raw.githubusercontent.com/usnistgov/oscal-content/"
-    "main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json"
+    f"https://raw.githubusercontent.com/usnistgov/oscal-content/{OSCAL_REVISION}/"
+    "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json"
 )
 
 # --------------------------------------------------------------------------
@@ -88,8 +90,8 @@ DEFAULT_FAMILIES = ["AC", "AU", "IA", "SC"]
 
 
 def fetch_oscal(force: bool) -> dict:
-    if force or not OSCAL_CACHE.exists():
-        OSCAL_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    download = force or not OSCAL_CACHE.exists()
+    if download:
         print(f"[fetch] {OSCAL_URL}")
         req = urllib.request.Request(
             OSCAL_URL,
@@ -97,12 +99,20 @@ def fetch_oscal(force: bool) -> dict:
         )
         with urllib.request.urlopen(req, timeout=60) as resp:
             body = resp.read()
-        OSCAL_CACHE.write_bytes(body)
-        sha = hashlib.sha256(body).hexdigest()
-        print(f"[fetch] sha256={sha}  ({len(body)} bytes)")
     else:
         print(f"[cache] {OSCAL_CACHE}")
-    return json.loads(OSCAL_CACHE.read_text(encoding="utf-8"))
+        body = OSCAL_CACHE.read_bytes()
+
+    if hashlib.sha256(body).hexdigest() != OSCAL_SHA256:
+        source = OSCAL_URL if download else OSCAL_CACHE
+        raise SystemExit(
+            f"OSCAL checksum mismatch for {source}. "
+            "Recheck the pin or use --refresh-oscal."
+        )
+    if download:
+        OSCAL_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        OSCAL_CACHE.write_bytes(body)
+    return json.loads(body)
 
 
 def _part_prose(parts: list, name: str) -> str:
